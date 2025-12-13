@@ -103,9 +103,9 @@ namespace VamTimeline
         {
             if (!targetsRotation) return null;
             if (!ReferenceEquals(_parentRigidbody, null)) return _parentRigidbody;
-            var currentPositionState = animatableRef.controller.currentPositionState;
+            var currentRotationState = animatableRef.controller.currentRotationState;
             var linkToRB = animatableRef.controller.linkToRB;
-            if (currentPositionState == FreeControllerV3.PositionState.ParentLink || currentPositionState == FreeControllerV3.PositionState.PhysicsLink)
+            if (currentRotationState == FreeControllerV3.RotationState.ParentLink || currentRotationState == FreeControllerV3.RotationState.PhysicsLink)
             {
                 if (ReferenceEquals(linkToRB, null)) return _previousLinkedParentRB = null;
                 if (_previousLinkedParentRB == linkToRB) return _previousLinkedParentRB;

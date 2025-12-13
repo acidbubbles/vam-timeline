@@ -680,14 +680,19 @@ namespace VamTimeline
                     if (!ReferenceEquals(positionRB, null))
                     {
                         var targetPosition = positionRB.transform.TransformPoint(ctrl.EvaluatePosition(source.clipTime));
-                        if (controller.currentPositionState != FreeControllerV3.PositionState.Off)
+                        if (controller.currentPositionState != FreeControllerV3.PositionState.Off
+                        && controller.currentPositionState != FreeControllerV3.PositionState.ParentLink
+                        && controller.currentPositionState != FreeControllerV3.PositionState.PhysicsLink)
                             controller.control.position = Vector3.Lerp(controller.control.position, targetPosition, _globalWeight);
                     }
                     var rotationParentRB = ctrl.GetRotationParentRB();
                     if (!ReferenceEquals(rotationParentRB, null))
                     {
                         var targetRotation = rotationParentRB.rotation * ctrl.EvaluateRotation(source.clipTime);
-                        if (controller.currentRotationState != FreeControllerV3.RotationState.Off)
+                        if (controller.currentRotationState != FreeControllerV3.RotationState.Off
+                        && controller.currentRotationState != FreeControllerV3.RotationState.ParentLink
+                        && controller.currentRotationState != FreeControllerV3.RotationState.PhysicsLink)
+                            //@#parent
                             controller.control.rotation = Quaternion.Slerp(controller.control.rotation, targetRotation, _globalWeight);
                     }
                 }
@@ -737,8 +742,15 @@ namespace VamTimeline
 
                 var blendWeight = clip.temporarilyEnabled ? 1f : clip.playbackBlendWeightSmoothed;
 
-                var requiresPositionProcessing = target.targetsPosition && target.controlPosition && controller.currentPositionState != FreeControllerV3.PositionState.Off;
-                var requiresRotationProcessing = target.targetsRotation && target.controlRotation && controller.currentRotationState != FreeControllerV3.RotationState.Off;
+                var requiresPositionProcessing = target.targetsPosition && target.controlPosition
+                    && controller.currentPositionState != FreeControllerV3.PositionState.Off
+                    && controller.currentPositionState != FreeControllerV3.PositionState.ParentLink
+                    && controller.currentPositionState != FreeControllerV3.PositionState.PhysicsLink;
+                var requiresRotationProcessing = target.targetsRotation && target.controlRotation
+                    && controller.currentRotationState != FreeControllerV3.RotationState.Off
+                    && controller.currentRotationState != FreeControllerV3.RotationState.ParentLink
+                    && controller.currentRotationState != FreeControllerV3.RotationState.PhysicsLink;
+                //@#parent
 
                 var currentTargetPosition = requiresPositionProcessing
                     ? target.EvaluatePosition(clip.clipTime)
