@@ -341,18 +341,18 @@ namespace VamTimeline
             });
             RegisterAction(_previousAnimationInMainLayerJSON);
 
-            _nextSegmentJSON = new JSONStorableAction(StorableNames.NextSegment, () =>
-            {
-                if (logger.triggersReceived) logger.Log(logger.triggersCategory, $"Triggered '{StorableNames.NextSegment}'");
-                animationEditContext.GoToNextAnimation(animation.clips[0].animationSegmentId);
-            });
+			_nextSegmentJSON = new JSONStorableAction(StorableNames.NextSegment, () =>
+			{
+				if (logger.triggersReceived) logger.Log(logger.triggersCategory, $"Triggered '{StorableNames.NextSegment}'");
+				animationEditContext.GoToNextSegment();
+			});
             RegisterAction(_nextSegmentJSON);
 
-            _previousSegmentJSON = new JSONStorableAction(StorableNames.PreviousSegment, () =>
-            {
-                if (logger.triggersReceived) logger.Log(logger.triggersCategory, $"Triggered '{StorableNames.PreviousSegment}'");
-                animationEditContext.GoToPreviousAnimation(animation.clips[0].animationSegmentId);
-            });
+			_previousSegmentJSON = new JSONStorableAction(StorableNames.PreviousSegment, () =>
+			{
+				if (logger.triggersReceived) logger.Log(logger.triggersCategory, $"Triggered '{StorableNames.PreviousSegment}'");
+				animationEditContext.GoToPreviousSegment();
+			});
             RegisterAction(_previousSegmentJSON);
 
             _scrubberJSON = new JSONStorableFloat(StorableNames.Scrubber, 0f, v => animationEditContext.clipTime = v.Snap(animationEditContext.snap), 0f, AtomAnimationClip.DefaultAnimationLength)
