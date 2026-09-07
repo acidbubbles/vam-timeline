@@ -8,6 +8,7 @@ namespace VamTimeline
         public const string PreviousAnimation = "Previous Animation";
         public const string NextAnimationInMainLayer = "Next Animation (Main Layer)";
         public const string PreviousAnimationInMainLayer = "Previous Animation (Main Layer)";
+        public const string CurrentAnimationInMainLayer = "Current Animation (Main Layer)";
         public const string NextSegment = "Next Segment";
         public const string PreviousSegment = "Previous Segment";
         public const string Scrubber = "Scrubber";
