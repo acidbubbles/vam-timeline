@@ -22,6 +22,7 @@ namespace VamTimeline
         public PeerManager peers { get; private set; }
 
         private JSONStorableStringChooser _animationJSON;
+        private JSONStorableString _currentAnimationInMainLayerJSON;
         private JSONStorableStringChooser _segmentJSON;
         private JSONStorableAction _nextAnimationJSON;
         private JSONStorableAction _previousAnimationJSON;
@@ -308,6 +309,13 @@ namespace VamTimeline
                 isRestorable = false
             };
             RegisterStringChooser(_animationJSON);
+
+            _currentAnimationInMainLayerJSON = new JSONStorableString(StorableNames.CurrentAnimationInMainLayer, "")
+            {
+                isStorable = false,
+                isRestorable = false
+            };
+            RegisterString(_currentAnimationInMainLayerJSON);
 
             _segmentJSON = new JSONStorableStringChooser(StorableNames.Segment, new List<string>(),
                 "", StorableNames.Segment);
@@ -1115,6 +1123,7 @@ namespace VamTimeline
                 {
                     chooser.Value.val = "";
                 }
+                _currentAnimationInMainLayerJSON.val = "";
                 animation.currentAnimationChangedTrigger.Trigger();
             }
         }
@@ -1144,6 +1153,10 @@ namespace VamTimeline
         private void OnMainClipPerLayerChanged(AtomAnimation.AtomAnimationChangeClipEventArgs args)
         {
             var any = args.before ?? args.after;
+
+            if (animation.clips.Count > 0 && any.animationLayerQualifiedId == animation.clips[0].animationLayerQualifiedId)
+                _currentAnimationInMainLayerJSON.val = args.after == null ? "" : args.after.animationName;
+
             JSONStorableStringChooser chooser;
             if (!_animByLayer.TryGetValue(any.animationLayerQualifiedId, out chooser))
                 return;
